@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import os
 from collections.abc import Iterator
+from contextlib import suppress
 from typing import Any
 
 import numpy as np
@@ -174,10 +175,8 @@ class LiberoSpatialSuite(Suite):
         bddl = meta["bddl_file"]
         if self._env is None or self._current_bddl != bddl:
             if self._env is not None:
-                try:
+                with suppress(Exception):
                     self._env.close()
-                except Exception:
-                    pass
             self._env = self._build_env(bddl)
             self._current_bddl = bddl
         self._current_language = meta["language"]
@@ -213,8 +212,6 @@ class LiberoSpatialSuite(Suite):
 
     def close(self) -> None:
         if self._env is not None:
-            try:
+            with suppress(Exception):
                 self._env.close()
-            except Exception:
-                pass
             self._env = None

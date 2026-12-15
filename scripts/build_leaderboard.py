@@ -125,7 +125,8 @@ def _render_html(rows_by_suite: dict[str, list[dict[str, Any]]]) -> str:
                 f"<td class='metrics'>{metrics_str}</td>"
                 f"<td class='gpu'>{html.escape(r['gpu'])}</td>"
                 f"<td class='hash'><code>{html.escape(r['content_hash'][:19])}…</code></td>"
-                f"<td class='file'><a href='results/{html.escape(r['result_file'])}'>{html.escape(r['result_file'])}</a></td>"
+                f"<td class='file'><a href='results/{html.escape(r['result_file'])}'>"
+                f"{html.escape(r['result_file'])}</a></td>"
                 "</tr>"
             )
 

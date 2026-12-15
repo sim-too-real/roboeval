@@ -174,7 +174,8 @@ class SmolVLAPolicy(Policy):
             except EntryNotFoundError:
                 continue
             with safe_open(local, framework="pt") as f:
-                for k in f.keys():
+                tensor_names = f.keys()
+                for k in tensor_names:
                     stats[k] = f.get_tensor(k)
         if not stats:
             return
